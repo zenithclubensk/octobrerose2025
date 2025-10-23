@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> اختبار الوعي الوردي - Pink Awareness Quiz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* تعريف المتغيرات والألوان - نفس أسلوب الموقع الرئيسي */
+        :root {
+            --primary-pink: #e91e63;
+            --pink-dark: #c2185b;
+            --pink-light: #f8bbd9;
+            --pink-very-light: #fce4ec;
+            --white: #ffffff;
+            --text-dark: #212529;
+            --shadow: 0 5px 15px rgba(233, 30, 99, 0.1);
+            --shadow-hover: 0 10px 25px rgba(233, 30, 99, 0.15);
+            --gradient: linear-gradient(135deg, var(--primary-pink) 0%, var(--pink-dark) 100%);
+            --gradient-light: linear-gradient(135deg, var(--pink-light) 0%, var(--pink-very-light) 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+        }
+
+        body {
+            background: var(--gradient-light);
+            color: var(--text-dark);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: var(--white);
+            border-radius: 20px;
+            box-shadow: var(--shadow-hover);
+            padding: 40px;
+            text-align: center;
+            border: 3px solid var(--pink-light);
+        }
+
+        .header {
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 2px solid var(--pink-very-light);
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-pink);
+            margin-bottom: 20px;
+            background-color: var(--pink-very-light);
+            padding: 12px 20px;
+            border-radius: 50px;
+            display: inline-block;
+            box-shadow: var(--shadow);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--primary-pink);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--pink-dark);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .quiz-container {
+            display: none;
+        }
+
+        .question-number {
+            font-size: 1.1rem;
+            color: var(--primary-pink);
+            margin-bottom: 15px;
+            font-weight: 600;
+            background: var(--pink-very-light);
+            padding: 10px 20px;
+            border-radius: 50px;
+            display: inline-block;
+        }
+
+        .question {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: var(--text-dark);
+            font-weight: 600;
+            line-height: 1.5;
+            padding: 0 20px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .option {
+            background-color: var(--pink-very-light);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            padding: 18px 25px;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+            text-align: right;
+            font-weight: 500;
+        }
+
+        .option:hover {
+            background-color: var(--pink-light);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .option.selected {
+            background-color: var(--primary-pink);
+            color: var(--white);
+            border-color: var(--pink-dark);
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .btn {
+            background: var(--gradient);
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--primary-pink);
+            color: var(--primary-pink);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-pink);
+            color: var(--white);
+        }
+
+        .result-container {
+            display: none;
+            padding: 20px;
+        }
+
+        .result-title {
+            font-size: 2.2rem;
+            color: var(--primary-pink);
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .score {
+            font-size: 3.5rem;
+            color: var(--primary-pink);
+            margin: 25px 0;
+            font-weight: 700;
+            background: var(--pink-very-light);
+            padding: 20px;
+            border-radius: 15px;
+            display: inline-block;
+            min-width: 150px;
+        }
+
+        .level {
+            font-size: 1.6rem;
+            margin: 30px 0;
+            padding: 20px;
+            border-radius: 15px;
+            background: var(--pink-very-light);
+            font-weight: 600;
+            border: 2px solid var(--pink-light);
+        }
+
+        .level-1 {
+            color: var(--primary-pink);
+            background: var(--pink-very-light);
+        }
+
+        .level-2 {
+            color: var(--pink-dark);
+            background: var(--pink-light);
+        }
+
+        .level-3 {
+            color: var(--white);
+            background: var(--gradient);
+        }
+
+        .footer {
+            margin-top: 35px;
+            padding-top: 25px;
+            font-size: 1rem;
+            color: var(--pink-dark);
+            border-top: 2px solid var(--pink-very-light);
+        }
+
+        .progress-container {
+            width: 100%;
+            background-color: var(--pink-very-light);
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--gradient);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .question {
+                font-size: 1.3rem;
+            }
+            
+            .option {
+                padding: 15px 20px;
+                font-size: 1rem;
+            }
+            
+            .btn {
+                padding: 12px 20px;
+                font-size: 1rem;
+            }
+            
+            .logo {
+                font-size: 1rem;
+                padding: 10px 15px;
+            }
+            
+            .navigation {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                padding: 20px 15px;
+            }
+            
+            h1 {
+                font-size: 1.7rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .question {
+                font-size: 1.2rem;
+                padding: 0 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-ribbon"></i> أكتوبر الوردي 2025
+            </div>
+            <h1>اختبار الوعي الوردي</h1>
+            <p class="subtitle">اختبر معلوماتك حول سرطان الثدي والوقاية منه واكتشف مستوى وعيك الصحي</p>
+            <button id="start-btn" class="btn">
+                <i class="fas fa-play-circle"></i> ابدأ الاختبار
+            </button>
+        </div>
+
+        <div class="quiz-container" id="quiz-container">
+            <div class="question-number" id="question-number">السؤال 1 من 10</div>
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <div class="question" id="question"></div>
+            <div class="options" id="options"></div>
+            <div class="navigation">
+                <button id="prev-btn" class="btn btn-secondary">
+                    <i class="fas fa-arrow-right"></i> السابق
+                </button>
+                <button id="next-btn" class="btn">
+                    التالي <i class="fas fa-arrow-left"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="result-container" id="result-container">
+            <h2 class="result-title">نتيجتك</h2>
+            <div class="score" id="score"></div>
+            <div class="level" id="level"></div>
+            <div class="navigation">
+                <button id="restart-btn" class="btn">
+                    <i class="fas fa-redo"></i> إعادة المحاولة
+                </button>
+                <a href="indexform.html" class="btn btn-secondary">
+                    <i class="fas fa-home"></i> العودة للرئيسية
+                </a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>مبادرة التوعية بسرطان الثدي   </p>
+            <p>جميع الحقوق محفوظة © 2025</p>
+        </div>
+    </div>
+
+    <script>
+        // أسئلة الاختبار
+        const questions = [
+            {
+                question: "ما هو العمر المناسب لبدء فحص الثدي الذاتي؟",
+                options: ["من سن 18", "من سن 20", "من سن 25", "من سن 30"],
+                correct: 1
+            },
+            {
+                question: "كم مرة يجب إجراء فحص الماموجرام للنساء فوق 40 سنة؟",
+                options: ["كل 6 أشهر", "كل سنة", "كل سنتين", "كل 5 سنوات"],
+                correct: 1
+            },
+            {
+                question: "أي من هذه العوامل يزيد خطر الإصابة بسرطان الثدي؟",
+                options: ["الرضاعة الطبيعية", "ممارسة الرياضة", "التاريخ العائلي", "النظام الغذائي النباتي"],
+                correct: 2
+            },
+            {
+                question: "ما هي أكثر أعراض سرطان الثدي شيوعاً؟",
+                options: ["ألم في الثدي", "تغير في شكل الحلمة", "كتلة غير مؤلمة", "احمرار الجلد"],
+                correct: 2
+            },
+            {
+                question: "ما هي نسبة الشفاء من سرطان الثدي عند الاكتشاف المبكر؟",
+                options: ["50%", "70%", "85%", "95%"],
+                correct: 3
+            },
+            {
+                question: "أي من هذه العادات يمكن أن تقلل خطر الإصابة بسرطان الثدي؟",
+                options: ["التدخين", "شرب الكحول", "الرضاعة الطبيعية", "قلة النوم"],
+                correct: 2
+            },
+            {
+                question: "ما هو أفضل وقت لإجراء الفحص الذاتي للثدي؟",
+                options: ["أثناء الدورة الشهرية", "بعد انتهاء الدورة الشهرية", "في أي وقت", "قبل الدورة الشهرية"],
+                correct: 1
+            },
+            {
+                question: "ما هي المدة الموصى بها للرضاعة الطبيعية لتقليل خطر سرطان الثدي؟",
+                options: ["3 أشهر", "6 أشهر", "سنة واحدة", "سنتين"],
+                correct: 1
+            },
+            {
+                question: "أي من هذه الأطعمة قد يساعد في الوقاية من سرطان الثدي؟",
+                options: ["اللحوم المصنعة", "الأطعمة المقلية", "الفواكه والخضروات", "المشروبات الغازية"],
+                correct: 2
+            },
+            {
+                question: "ما هي نسبة النساء المصابات بسرطان الثدي اللواتي ليس لديهن تاريخ عائلي؟",
+                options: ["25%", "50%", "75%", "90%"],
+                correct: 2
+            }
+        ];
+
+        // عناصر DOM
+        const startBtn = document.getElementById('start-btn');
+        const quizContainer = document.getElementById('quiz-container');
+        const resultContainer = document.getElementById('result-container');
+        const questionNumber = document.getElementById('question-number');
+        const questionElement = document.getElementById('question');
+        const optionsElement = document.getElementById('options');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const restartBtn = document.getElementById('restart-btn');
+        const scoreElement = document.getElementById('score');
+        const levelElement = document.getElementById('level');
+        const progressBar = document.getElementById('progress-bar');
+
+        // متغيرات التطبيق
+        let currentQuestion = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+        let score = 0;
+
+        // بدء الاختبار
+        startBtn.addEventListener('click', startQuiz);
+
+        function startQuiz() {
+            document.querySelector('.header').style.display = 'none';
+            quizContainer.style.display = 'block';
+            updateProgressBar();
+            showQuestion();
+        }
+
+        // عرض السؤال الحالي
+        function showQuestion() {
+            const question = questions[currentQuestion];
+            questionNumber.textContent = `السؤال ${currentQuestion + 1} من ${questions.length}`;
+            questionElement.textContent = question.question;
+            
+            optionsElement.innerHTML = '';
+            question.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = 'option';
+                if (userAnswers[currentQuestion] === index) {
+                    button.classList.add('selected');
+                }
+                button.textContent = option;
+                button.addEventListener('click', () => selectOption(index));
+                
+                optionsElement.appendChild(button);
+            });
+            
+            updateNavigationButtons();
+            updateProgressBar();
+        }
+
+        // تحديث شريط التقدم
+        function updateProgressBar() {
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+
+        // اختيار إجابة
+        function selectOption(index) {
+            userAnswers[currentQuestion] = index;
+            showQuestion();
+        }
+
+        // تحديث أزرار التنقل
+        function updateNavigationButtons() {
+            prevBtn.disabled = currentQuestion === 0;
+            nextBtn.textContent = currentQuestion === questions.length - 1 ? 'إنهاء الاختبار' : 'التالي';
+            nextBtn.innerHTML = currentQuestion === questions.length - 1 ? 
+                'إنهاء الاختبار <i class="fas fa-flag-checkered"></i>' : 
+                'التالي <i class="fas fa-arrow-left"></i>';
+        }
+
+        // الانتقال للسؤال السابق
+        prevBtn.addEventListener('click', () => {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion();
+            }
+        });
+
+        // الانتقال للسؤال التالي أو إنهاء الاختبار
+        nextBtn.addEventListener('click', () => {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                showQuestion();
+            } else {
+                finishQuiz();
+            }
+        });
+
+        // إنهاء الاختبار وعرض النتيجة
+        function finishQuiz() {
+            // حساب النتيجة
+            score = 0;
+            userAnswers.forEach((answer, index) => {
+                if (answer === questions[index].correct) {
+                    score++;
+                }
+            });
+            
+            // عرض النتيجة
+            quizContainer.style.display = 'none';
+            resultContainer.style.display = 'block';
+            
+            scoreElement.textContent = `${score}/${questions.length}`;
+            
+            // تحديد المستوى
+            let levelText = '';
+            let levelClass = '';
+            
+            if (score <= 3) {
+                levelText = ' مستوى مبتدئ - تحتاجين لمعرفة أكثر حول الوقاية. استفيدي من أقسام الموقع المختلفة لزيادة وعيك.';
+                levelClass = 'level-1';
+            } else if (score <= 7) {
+                levelText = ' مستوى جيد - وعيك جيد، واصلي التعلم. يمكنك الاطلاع على قسم الفيديو التوعوي لمزيد من المعلومات.';
+                levelClass = 'level-2';
+            } else {
+                levelText = ' مستوى ممتاز - أنتِ مثال للوعي الوردي! شاركي معلوماتك مع الآخرين وساعدي في نشر التوعية.';
+                levelClass = 'level-3';
+            }
+            
+            levelElement.textContent = levelText;
+            levelElement.className = `level ${levelClass}`;
+        }
+
+        // إعادة الاختبار
+        restartBtn.addEventListener('click', () => {
+            currentQuestion = 0;
+            userAnswers = new Array(questions.length).fill(null);
+            score = 0;
+            
+            resultContainer.style.display = 'none';
+            document.querySelector('.header').style.display = 'block';
+        });
+    </script>
+</body>
+</html>
